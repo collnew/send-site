@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LinkShort &amp; Verification</title>
+  <title>LinkShort &amp; Verification (Diagnostic)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -22,7 +22,6 @@
       --accent-glow: rgba(59, 130, 246, 0.38);
       --success: #10b981;
       --success-bg: rgba(16, 185, 129, 0.14);
-      --warning: #f59e0b;
       --danger: #fb7185;
       --danger-bg: rgba(251, 113, 133, 0.15);
     }
@@ -39,51 +38,28 @@
       background: radial-gradient(circle at top center, #23478a 0%, var(--bg-top) 48%, #0b1836 100%);
       color: var(--text-main);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
       line-height: 1.5;
-    }
-
-    body.adblock-locked {
-      overflow: hidden;
-    }
-
-    body.adblock-locked .container {
-      filter: blur(8px);
-      pointer-events: none;
-      user-select: none;
+      gap: 18px;
     }
 
     .container {
       width: 100%;
       max-width: 440px;
       animation: fadeUp 0.45s ease-out;
-      transition: filter 0.25s ease;
     }
 
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .brand-badge {
@@ -97,8 +73,7 @@
       font-size: 13px;
       font-weight: 600;
       color: #e2e8f0;
-      margin-bottom: 14px;
-      backdrop-filter: blur(8px);
+      margin-bottom: 12px;
     }
 
     .brand-badge svg {
@@ -108,57 +83,30 @@
     }
 
     .header h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.02em;
       color: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .header p {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-muted);
-      max-width: 370px;
-      margin: 0 auto;
     }
 
-    /* Main Card */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 22px;
-      padding: 26px 22px;
+      padding: 22px 20px;
       backdrop-filter: blur(18px);
       box-shadow: 0 22px 50px rgba(4, 10, 28, 0.45);
     }
 
-    /* Generator Styles */
-    .input-group {
-      margin-bottom: 16px;
-    }
-
-    .input-label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 8px;
-    }
-
-    .input-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-icon {
-      position: absolute;
-      left: 14px;
-      width: 18px;
-      height: 18px;
-      color: var(--text-soft);
-      pointer-events: none;
-    }
+    .input-group { margin-bottom: 16px; }
+    .input-label { display: block; font-size: 14px; font-weight: 600; color: #e2e8f0; margin-bottom: 8px; }
+    .input-wrapper { position: relative; display: flex; align-items: center; }
+    .input-icon { position: absolute; left: 14px; width: 18px; height: 18px; color: var(--text-soft); pointer-events: none; }
 
     .url-input {
       width: 100%;
@@ -170,99 +118,43 @@
       font-size: 15px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .url-input::placeholder {
-      color: #7c90b3;
-    }
-
-    .url-input:focus {
-      border-color: var(--accent-light);
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
-    }
-
-    /* Primary Button */
     .btn-primary {
       width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 15px 20px;
+      padding: 14px 20px;
       background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
       color: #ffffff;
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       border: none;
       border-radius: 14px;
       cursor: pointer;
       box-shadow: 0 10px 24px var(--accent-glow);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, background 0.25s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.45);
-    }
-
-    .btn-primary:active:not(:disabled) {
-      transform: translateY(0);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.72;
-      cursor: not-allowed;
     }
 
     .btn-primary.btn-success {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
     }
 
-    .btn-primary svg {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-    }
+    .btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    /* Result Box */
     .result-box {
-      margin-top: 20px;
-      padding: 16px;
+      margin-top: 18px;
+      padding: 14px;
       background: var(--card-inner);
       border: 1px solid rgba(96, 165, 250, 0.3);
       border-radius: 14px;
       display: none;
     }
 
-    .result-box.show {
-      display: block;
-      animation: fadeUp 0.3s ease;
-    }
-
-    .result-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent-light);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .result-title svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    .result-link-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .result-box.show { display: block; }
+    .result-link-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .generated-url {
       flex: 1;
       background: rgba(255, 255, 255, 0.06);
@@ -278,430 +170,118 @@
     }
 
     .btn-copy {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       padding: 10px 14px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 10px;
       color: #ffffff;
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
-      white-space: nowrap;
     }
 
-    .btn-copy:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-copy svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    .test-link-wrap {
-      margin-top: 10px;
-      text-align: right;
-    }
-
-    .test-link {
-      font-size: 13px;
-      color: var(--accent-light);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .test-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Unlocker View */
-    .steps-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .step-node {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      color: var(--text-soft);
-      transition: all 0.3s ease;
-    }
-
-    .step-node.active {
-      background: linear-gradient(135deg, #4f86f7 0%, #3b82f6 100%);
-      border-color: #93c5fd;
-      color: #ffffff;
-      box-shadow: 0 0 22px rgba(59, 130, 246, 0.55);
-    }
-
-    .step-node.done {
-      background: var(--success);
-      border-color: #6ee7b7;
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.4);
-    }
-
-    .step-node svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .step-line {
-      width: 64px;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 99px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .step-line-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--success);
-      transition: width 0.4s ease;
-    }
-
-    /* Circular Timer */
-    .timer-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .timer-ring-wrap {
-      position: relative;
-      width: 124px;
-      height: 124px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .timer-svg {
-      width: 124px;
-      height: 124px;
-      transform: rotate(-90deg);
-    }
-
-    .timer-track-outer {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.12);
-      stroke-width: 2;
-      stroke-dasharray: 4 5;
-    }
-
-    .timer-track {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.1);
-      stroke-width: 7;
-    }
-
-    .timer-progress {
-      fill: none;
-      stroke: var(--success);
-      stroke-width: 7;
-      stroke-linecap: round;
-      stroke-dasharray: 289;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 0.2s linear, stroke 0.3s ease;
-      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.45));
-    }
-
-    .timer-inner-circle {
-      position: absolute;
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background: rgba(15, 33, 71, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-
-    .timer-number {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1;
-    }
-
-    .timer-sub {
-      font-size: 11px;
-      color: var(--text-soft);
-      margin-top: 2px;
-    }
-
-    /* Alert / Feedback Message */
-    .alert-box {
-      display: none;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 500;
-      margin-bottom: 18px;
-      line-height: 1.45;
-      animation: fadeUp 0.25s ease;
-    }
-
-    .alert-box.show {
-      display: flex;
-    }
-
-    .alert-box svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .alert-box.warning {
-      background: var(--danger-bg);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      color: #ffe4e6;
-    }
-
-    .alert-box.warning svg {
-      color: var(--danger);
-    }
-
-    .alert-box.success {
-      background: var(--success-bg);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #d1fae5;
-    }
-
-    .alert-box.success svg {
-      color: var(--success);
-    }
-
-    .alert-box.info {
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #dbeafe;
-    }
-
-    .alert-box.info svg {
-      color: var(--accent-light);
-    }
-
-    /* Divider & Link Status Pill */
-    .divider {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.12);
-      margin: 4px 0 16px;
-    }
-
-    .status-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--text-soft);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .status-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      background: linear-gradient(90deg, rgba(59, 130, 246, 0.28) 0%, rgba(37, 99, 235, 0.22) 100%);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      border-radius: 13px;
-      transition: all 0.3s ease;
-    }
-
-    .status-pill.unlocked {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.24) 0%, rgba(5, 150, 105, 0.2) 100%);
-      border-color: rgba(110, 231, 183, 0.5);
-    }
-
-    .pill-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .pill-left svg {
-      width: 18px;
-      height: 18px;
-      color: #fbbf24;
-    }
-
-    .status-pill.unlocked .pill-left svg {
-      color: #34d399;
-    }
-
-    .pill-badge {
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #e2e8f0;
-    }
-
-    .action-wrap {
-      margin-top: 18px;
-    }
-
-    /* AdBlocker / DNS Blocker Modal Dialog */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(7, 15, 36, 0.84);
-      backdrop-filter: blur(12px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-      animation: fadeUp 0.28s ease-out;
-    }
-
-    .modal-dialog {
+    /* Diagnostic Text Panel */
+    .diag-card {
       width: 100%;
-      max-width: 420px;
-      background: linear-gradient(160deg, #1a3366 0%, #11244d 100%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 24px;
-      padding: 28px 24px 24px;
-      text-align: center;
-      box-shadow: 0 26px 65px rgba(2, 8, 23, 0.72);
+      max-width: 440px;
+      background: rgba(8, 19, 44, 0.88);
+      border: 1.5px solid rgba(96, 165, 250, 0.38);
+      border-radius: 18px;
+      padding: 18px;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
     }
 
-    .modal-dialog.shake {
-      animation: shake 0.4s ease-in-out;
-    }
-
-    .modal-icon-circle {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 18px;
-      border-radius: 20px;
-      background: rgba(251, 113, 133, 0.16);
-      border: 1.5px solid rgba(251, 113, 133, 0.45);
+    .diag-header {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      color: #fb7185;
-      box-shadow: 0 0 28px rgba(251, 113, 133, 0.25);
+      margin-bottom: 12px;
     }
 
-    .modal-icon-circle svg {
-      width: 34px;
-      height: 34px;
-    }
-
-    .modal-title {
-      font-size: 22px;
+    .diag-title {
+      font-size: 15px;
       font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .diag-retest {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.4);
       color: #ffffff;
-      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .modal-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-
-    .modal-guide-list {
-      text-align: left;
-      background: rgba(10, 22, 50, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 18px;
+    .diag-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      font-size: 12.5px;
     }
 
-    .modal-guide-item {
+    .diag-row {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 9px 11px;
       display: flex;
+      justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      font-size: 13.5px;
-      color: #e2e8f0;
+      word-break: break-word;
     }
 
-    .modal-guide-item svg {
-      width: 17px;
-      height: 17px;
-      color: var(--accent-light);
+    .diag-key {
+      color: #cbd5e1;
+      font-weight: 600;
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
-    .modal-retry-note {
-      display: none;
-      font-size: 13px;
-      color: #fecdd3;
-      background: rgba(251, 113, 133, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      padding: 9px 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
+    .diag-val {
+      text-align: right;
+      font-weight: 600;
     }
 
-    .modal-retry-note.show {
-      display: block;
-    }
+    .diag-val.ok { color: #34d399; }
+    .diag-val.blocked { color: #fb7185; }
+    .diag-val.pending { color: #fbbf24; }
 
-    .spin {
-      animation: spinAnim 0.9s linear infinite;
-    }
+    /* Unlocker Styles */
+    .steps-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 24px; }
+    .step-node { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.16); color: var(--text-soft); }
+    .step-node.active { background: linear-gradient(135deg, #4f86f7, #3b82f6); border-color: #93c5fd; color: #fff; }
+    .step-node.done { background: var(--success); border-color: #6ee7b7; color: #fff; }
+    .step-line { width: 64px; height: 4px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; }
+    .step-line-fill { width: 0%; height: 100%; background: var(--success); transition: width 0.4s ease; }
 
-    @keyframes spinAnim {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    .timer-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+    .timer-ring-wrap { position: relative; width: 124px; height: 124px; display: flex; align-items: center; justify-content: center; }
+    .timer-svg { width: 124px; height: 124px; transform: rotate(-90deg); }
+    .timer-track-outer { fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 2; stroke-dasharray: 4 5; }
+    .timer-track { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 7; }
+    .timer-progress { fill: none; stroke: var(--success); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 289; stroke-dashoffset: 0; }
+    .timer-inner-circle { position: absolute; width: 76px; height: 76px; border-radius: 50%; background: rgba(15,33,71,0.85); border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .timer-number { font-size: 30px; font-weight: 700; color: #fff; line-height: 1; }
+    .timer-sub { font-size: 11px; color: var(--text-soft); }
 
-    .hidden {
-      display: none !important;
-    }
+    .alert-box { display: none; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; font-size: 13.5px; margin-bottom: 16px; }
+    .alert-box.show { display: flex; }
+    .alert-box svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .alert-box.warning { background: var(--danger-bg); border: 1px solid rgba(251,113,133,0.4); color: #ffe4e6; }
+    .alert-box.success { background: var(--success-bg); border: 1px solid rgba(16,185,129,0.4); color: #d1fae5; }
+    .alert-box.info { background: rgba(59,130,246,0.15); border: 1px solid rgba(96,165,250,0.35); color: #dbeafe; }
+
+    .divider { height: 1px; background: rgba(255,255,255,0.12); margin: 4px 0 16px; }
+    .status-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--text-soft); margin-bottom: 10px; }
+    .status-pill { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: rgba(59,130,246,0.24); border: 1px solid rgba(96,165,250,0.45); border-radius: 13px; }
+    .status-pill.unlocked { background: rgba(16,185,129,0.24); border-color: rgba(110,231,183,0.5); }
+    .pill-left { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; color: #fff; }
+    .pill-left svg { width: 18px; height: 18px; }
+    .pill-badge { padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.14); color: #e2e8f0; }
+    .action-wrap { margin-top: 16px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -729,59 +309,32 @@
             <line x1="2" y1="12" x2="22" y2="12" />
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
           </svg>
-          <input
-            type="url"
-            id="originalUrlInput"
-            class="url-input"
-            placeholder="https://example.com/your-link"
-            autocomplete="off"
-          />
+          <input type="url" id="originalUrlInput" class="url-input" placeholder="https://example.com/your-link" autocomplete="off" />
         </div>
       </div>
 
       <div id="generatorAlert" class="alert-box warning">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
+          <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
         <span id="generatorAlertText"></span>
       </div>
 
       <button id="generateBtn" class="btn-primary" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14" />
-          <path d="M5 12h14" />
+          <path d="M12 5v14" /><path d="M5 12h14" />
         </svg>
         <span>ইউনিক লিংক তৈরি করুন</span>
       </button>
 
       <div id="resultBox" class="result-box">
-        <div class="result-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-          <span>আপনার ইউনিক লিংক তৈরি হয়েছে</span>
-        </div>
+        <div style="font-size:13px;font-weight:600;color:#60a5fa;">আপনার ইউনিক লিংক তৈরি হয়েছে</div>
         <div class="result-link-row">
           <div id="generatedUrlDisplay" class="generated-url"></div>
-          <button id="copyBtn" class="btn-copy" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-            </svg>
-            <span id="copyBtnText">কপি</span>
-          </button>
+          <button id="copyBtn" class="btn-copy" type="button"><span id="copyBtnText">কপি</span></button>
         </div>
-        <div class="test-link-wrap">
-          <a id="testLinkAnchor" class="test-link" href="#" target="_blank" rel="noopener">
-            <span>লিংকটি প্রিভিউ করুন</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
-          </a>
+        <div style="margin-top:8px;text-align:right;">
+          <a id="testLinkAnchor" style="font-size:13px;color:#60a5fa;" href="#" target="_blank" rel="noopener">লিংকটি প্রিভিউ করুন</a>
         </div>
       </div>
     </div>
@@ -796,21 +349,17 @@
         </svg>
         <span>লিংক ভেরিফিকেশন</span>
       </div>
-      <h1 id="unlockHeading">লিংক আনলক করুন</h1>
-      <p id="unlockSubtext">লিংকটি দেখতে নিচের ২টি ধাপ সম্পন্ন করুন। বাটনে ক্লিক করে নতুন ট্যাবে গিয়ে ৫ সেকেন্ড অপেক্ষা করে ব্যাক আসুন।</p>
+      <h1>লিংক আনলক করুন</h1>
+      <p>লিংকটি দেখতে নিচের ২টি ধাপ সম্পন্ন করুন। বাটনে ক্লিক করে নতুন ট্যাবে গিয়ে ৫ সেকেন্ড অপেক্ষা করে ব্যাক আসুন।</p>
     </div>
 
     <div class="card">
-      <!-- 2-Step Progress -->
       <div class="steps-bar">
         <div id="stepNode1" class="step-node active">1</div>
-        <div class="step-line">
-          <div id="stepLineFill" class="step-line-fill"></div>
-        </div>
+        <div class="step-line"><div id="stepLineFill" class="step-line-fill"></div></div>
         <div id="stepNode2" class="step-node">2</div>
       </div>
 
-      <!-- 5-Second Circular Timer -->
       <div class="timer-section">
         <div class="timer-ring-wrap">
           <svg class="timer-svg" viewBox="0 0 120 120">
@@ -825,18 +374,12 @@
         </div>
       </div>
 
-      <!-- Status Feedback Banner -->
       <div id="unlockerAlert" class="alert-box">
-        <svg id="unlockerAlertIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
+        <svg id="unlockerAlertIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"></svg>
         <span id="unlockerAlertText"></span>
       </div>
 
       <div class="divider"></div>
-
       <div class="status-meta">
         <span>VERIFICATION STATUS</span>
         <span id="stepCountMeta">2 STEPS • 0 UNLOCK</span>
@@ -844,7 +387,7 @@
 
       <div id="statusPill" class="status-pill">
         <div class="pill-left">
-          <svg id="pillLockIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="pillLockIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
@@ -856,80 +399,34 @@
 
     <div class="action-wrap">
       <button id="stepActionBtn" class="btn-primary" type="button">
-        <svg id="stepBtnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-        </svg>
         <span id="stepBtnText">ধাপ ১ সম্পন্ন করুন (Step 1)</span>
       </button>
     </div>
   </main>
 
-  <!-- ADBLOCKER / DNS BLOCKER DIALOG -->
-  <div id="adblockModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="adblockTitle">
-    <div id="adblockDialog" class="modal-dialog">
-      <div class="modal-icon-circle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
-      </div>
-
-      <h2 id="adblockTitle" class="modal-title">অ্যাড ব্লকার শনাক্ত হয়েছে!</h2>
-      <p class="modal-desc">
-        আপনার ব্রাউজারে অ্যাড ব্লকার চালু রয়েছে অথবা আপনি অ্যাড-ব্লকিং DNS ব্যবহার করছেন। ওয়েবসাইটটি চালু রাখতে অনুগ্রহ করে অ্যাড ব্লকার ও Private DNS বন্ধ করুন।
-      </p>
-
-      <div class="modal-guide-list">
-        <div class="modal-guide-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-            <line x1="8" y1="21" x2="16" y2="21" />
-            <line x1="12" y1="17" x2="12" y2="21" />
-          </svg>
-          <span>ব্রাউজার এক্সটেনশন বা ব্রাউজার সেটিংস (যেমন: AdBlock, uBlock, Brave Shields) থেকে <strong>AdBlocker</strong> বন্ধ করুন।</span>
-        </div>
-        <div class="modal-guide-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="2" y1="12" x2="22" y2="12" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-          <span>ডিভাইস সেটিংসে <strong>Private DNS</strong> (যেমন: AdGuard DNS, NextDNS) চালু থাকলে সেটি <strong>Off</strong> বা <strong>Automatic</strong> করুন। (বন্ধ করার পর ৫-১০ সেকেন্ড অপেক্ষা করে যাচাই করুন)</span>
-        </div>
-      </div>
-
-      <div id="adblockRetryNote" class="modal-retry-note">
-        এখনও অ্যাড ব্লকার বা Private DNS চালু আছে! দয়া করে বন্ধ করে আবার চেষ্টা করুন।
-      </div>
-
-      <button id="recheckAdblockBtn" class="btn-primary" type="button">
-        <svg id="recheckIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 4 23 10 17 10" />
-          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
-        </svg>
-        <span id="recheckBtnText">পুনরায় যাচাই করুন</span>
-      </button>
+  <!-- DIAGNOSTIC TEST PANEL -->
+  <section class="diag-card">
+    <div class="diag-header">
+      <span class="diag-title">AdBlock / DNS Diagnostic Text</span>
+      <button id="diagRetestBtn" class="diag-retest" type="button">আবার টেস্ট করুন</button>
     </div>
-  </div>
+    <div id="diagList" class="diag-list">
+      <div class="diag-row"><span class="diag-key">Loading checks...</span><span class="diag-val pending">WAIT</span></div>
+    </div>
+  </section>
 
   <script>
     (function () {
-      // Exact URLs requested
       const STEP_1_URL = "https://uplcm.com/4/11396881";
       const STEP_2_URL = "https://uplcm.com/4/11396878";
       const FINAL_OLD_TAB_URL = "https://uplcm.com/4/11396877";
       const REQUIRED_WAIT_MS = 5000;
       const XOR_KEY = 73;
 
-      let adblockDetected = false;
-
       // ==========================================
-      // ADBLOCKER & DNS BLOCKER DETECTION
+      // DIAGNOSTIC TEST FUNCTIONS
       // ==========================================
-      function checkDomBait() {
+      function testDomBait() {
         return new Promise(function (resolve) {
           const bait = document.createElement("div");
           bait.className = "adsbox ad-banner ad-unit pub_300x250 text-ad sponsor-banner";
@@ -940,28 +437,35 @@
 
           setTimeout(function () {
             const style = window.getComputedStyle(bait);
+            const info =
+              "h=" + bait.offsetHeight +
+              ", disp=" + style.display +
+              ", vis=" + style.visibility +
+              ", op=" + style.opacity;
             const blocked =
-              !bait ||
               bait.offsetHeight === 0 ||
               bait.clientHeight === 0 ||
               style.display === "none" ||
               style.visibility === "hidden" ||
               style.opacity === "0";
-            if (bait && bait.parentNode) {
-              bait.parentNode.removeChild(bait);
-            }
-            resolve(blocked);
-          }, 120);
+            if (bait.parentNode) bait.parentNode.removeChild(bait);
+            resolve({
+              key: "1. DOM Bait (HTML)",
+              blocked: blocked,
+              text: (blocked ? "BLOCKED" : "OK") + " (" + info + ")"
+            });
+          }, 150);
         });
       }
 
-      function probeAdEndpoint(url) {
+      function testFetch(label, url) {
         return new Promise(function (resolve) {
+          const start = Date.now();
           const controller = new AbortController();
-          const timeoutId = setTimeout(function () {
+          const timer = setTimeout(function () {
             controller.abort();
-            resolve(false); // Never falsely flag on slow network timeout
-          }, 4500);
+            resolve({ key: label, blocked: false, text: "TIMEOUT (" + (Date.now() - start) + "ms)" });
+          }, 5000);
 
           const sep = url.indexOf("?") === -1 ? "?" : "&";
           fetch(url + sep + "_cb=" + Date.now(), {
@@ -970,90 +474,109 @@
             cache: "no-store",
             signal: controller.signal
           })
-            .then(function () {
-              clearTimeout(timeoutId);
-              resolve(false); // Reachable -> Not blocked
+            .then(function (res) {
+              clearTimeout(timer);
+              const ms = Date.now() - start;
+              resolve({
+                key: label,
+                blocked: false,
+                text: "OK (type=" + res.type + ", " + ms + "ms)"
+              });
             })
             .catch(function (err) {
-              clearTimeout(timeoutId);
-              if (err && err.name === "AbortError") {
-                resolve(false);
-              } else {
-                resolve(true); // Blocked by extension or DNS
-              }
+              clearTimeout(timer);
+              const ms = Date.now() - start;
+              resolve({
+                key: label,
+                blocked: true,
+                text: "BLOCKED (" + (err ? err.message : "Error") + ", " + ms + "ms)"
+              });
             });
         });
       }
 
-      async function detectAdBlockerOrDns() {
-        const domBlocked = await checkDomBait();
-        if (domBlocked) return true;
+      function testScriptTag(label, url) {
+        return new Promise(function (resolve) {
+          const start = Date.now();
+          const s = document.createElement("script");
+          s.async = true;
+          const sep = url.indexOf("?") === -1 ? "?" : "&";
+          s.src = url + sep + "_cb=" + Date.now();
 
-        if (navigator.onLine === false) return false;
+          let done = false;
+          const timer = setTimeout(function () {
+            if (done) return;
+            done = true;
+            if (s.parentNode) s.parentNode.removeChild(s);
+            resolve({ key: label, blocked: false, text: "TIMEOUT (" + (Date.now() - start) + "ms)" });
+          }, 5000);
 
-        // Require BOTH major ad servers to be blocked to prevent false positives
-        const probes = await Promise.all([
-          probeAdEndpoint("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"),
-          probeAdEndpoint("https://securepubads.g.doubleclick.net/tag/js/gpt.js")
+          s.onload = function () {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            const ms = Date.now() - start;
+            if (s.parentNode) s.parentNode.removeChild(s);
+            resolve({ key: label, blocked: false, text: "LOADED (" + ms + "ms)" });
+          };
+
+          s.onerror = function () {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            const ms = Date.now() - start;
+            if (s.parentNode) s.parentNode.removeChild(s);
+            resolve({ key: label, blocked: true, text: "BLOCKED / ONERROR (" + ms + "ms)" });
+          };
+
+          document.head.appendChild(s);
+        });
+      }
+
+      async function runDiagnostics() {
+        const diagList = document.getElementById("diagList");
+        diagList.innerHTML = '<div class="diag-row"><span class="diag-key">Testing...</span><span class="diag-val pending">RUNNING</span></div>';
+
+        const results = await Promise.all([
+          testDomBait(),
+          testFetch("2. Fetch: adsbygoogle.js", "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"),
+          testFetch("3. Fetch: gpt.js", "https://securepubads.g.doubleclick.net/tag/js/gpt.js"),
+          testFetch("4. Fetch: ad_status.js", "https://static.doubleclick.net/instream/ad_status.js"),
+          testFetch("5. Fetch: ads-twitter uwt.js", "https://static.ads-twitter.com/uwt.js"),
+          testScriptTag("6. Script: adsbygoogle.js", "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"),
+          testScriptTag("7. Script: ad_status.js", "https://static.doubleclick.net/instream/ad_status.js")
         ]);
 
-        return probes.every(Boolean);
+        results.push({
+          key: "8. navigator.onLine",
+          blocked: !navigator.onLine,
+          text: String(navigator.onLine)
+        });
+
+        diagList.innerHTML = "";
+        results.forEach(function (item) {
+          const row = document.createElement("div");
+          row.className = "diag-row";
+
+          const k = document.createElement("span");
+          k.className = "diag-key";
+          k.textContent = item.key;
+
+          const v = document.createElement("span");
+          v.className = "diag-val " + (item.blocked ? "blocked" : "ok");
+          v.textContent = item.text;
+
+          row.appendChild(k);
+          row.appendChild(v);
+          diagList.appendChild(row);
+        });
       }
 
-      const adblockModal = document.getElementById("adblockModal");
-      const adblockDialog = document.getElementById("adblockDialog");
-      const adblockRetryNote = document.getElementById("adblockRetryNote");
-      const recheckAdblockBtn = document.getElementById("recheckAdblockBtn");
-      const recheckIcon = document.getElementById("recheckIcon");
-      const recheckBtnText = document.getElementById("recheckBtnText");
-
-      function lockSiteForAdblock() {
-        adblockDetected = true;
-        document.body.classList.add("adblock-locked");
-        adblockModal.classList.add("show");
-      }
-
-      function unlockSiteFromAdblock() {
-        adblockDetected = false;
-        document.body.classList.remove("adblock-locked");
-        adblockModal.classList.remove("show");
-        adblockRetryNote.classList.remove("show");
-      }
-
-      async function runAdblockCheck(isManualRetry) {
-        const blocked = await detectAdBlockerOrDns();
-        if (blocked) {
-          lockSiteForAdblock();
-          if (isManualRetry) {
-            adblockRetryNote.classList.add("show");
-            adblockDialog.classList.remove("shake");
-            void adblockDialog.offsetWidth;
-            adblockDialog.classList.add("shake");
-          }
-          return true;
-        } else {
-          unlockSiteFromAdblock();
-          return false;
-        }
-      }
-
-      recheckAdblockBtn.addEventListener("click", async function () {
-        recheckAdblockBtn.disabled = true;
-        recheckIcon.classList.add("spin");
-        recheckBtnText.textContent = "যাচাই করা হচ্ছে...";
-
-        await runAdblockCheck(true);
-
-        recheckAdblockBtn.disabled = false;
-        recheckIcon.classList.remove("spin");
-        recheckBtnText.textContent = "পুনরায় যাচাই করুন";
-      });
-
-      // Run immediately on page load
-      runAdblockCheck(false);
+      document.getElementById("diagRetestBtn").addEventListener("click", runDiagnostics);
+      runDiagnostics();
 
       // ==========================================
-      // URL ENCODING / DECODING (STATIC GITHUB PAGES)
+      // URL SHORTENER & UNLOCKER LOGIC
       // ==========================================
       function encodeTargetUrl(url) {
         const salt = Math.random().toString(36).substring(2, 6);
@@ -1061,9 +584,7 @@
         const bytes = new TextEncoder().encode(payload);
         const obfuscated = bytes.map((b, i) => b ^ (XOR_KEY + (i % 17)));
         let binary = "";
-        obfuscated.forEach((b) => {
-          binary += String.fromCharCode(b);
-        });
+        obfuscated.forEach((b) => { binary += String.fromCharCode(b); });
         return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
       }
 
@@ -1081,13 +602,9 @@
           if (sepIndex === -1) return null;
           const url = payload.slice(sepIndex + 1);
           const parsed = new URL(url);
-          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-            return parsed.href;
-          }
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") return parsed.href;
           return null;
-        } catch (e) {
-          return null;
-        }
+        } catch (e) { return null; }
       }
 
       const params = new URLSearchParams(window.location.search);
@@ -1100,13 +617,8 @@
         initGenerator(Boolean(token));
       }
 
-      // ==========================================
-      // MODE 1: LINK GENERATOR
-      // ==========================================
       function initGenerator(invalidToken) {
-        const view = document.getElementById("generatorView");
-        view.classList.remove("hidden");
-
+        document.getElementById("generatorView").classList.remove("hidden");
         const input = document.getElementById("originalUrlInput");
         const generateBtn = document.getElementById("generateBtn");
         const alertBox = document.getElementById("generatorAlert");
@@ -1118,49 +630,30 @@
         const testLinkAnchor = document.getElementById("testLinkAnchor");
 
         if (invalidToken) {
-          showGenAlert("এই লিংকটি সঠিক নয় অথবা নষ্ট হয়ে গেছে। দয়া করে নতুন লিংক তৈরি করুন।");
-        }
-
-        function showGenAlert(msg) {
-          alertText.textContent = msg;
+          alertText.textContent = "এই লিংকটি সঠিক নয়। নতুন লিংক তৈরি করুন।";
           alertBox.classList.add("show");
         }
 
-        function hideGenAlert() {
+        generateBtn.addEventListener("click", function () {
           alertBox.classList.remove("show");
-        }
-
-        generateBtn.addEventListener("click", async function () {
-          if (adblockDetected || (await runAdblockCheck(false))) return;
-
-          hideGenAlert();
           let rawUrl = input.value.trim();
-
           if (!rawUrl) {
-            showGenAlert("দয়া করে একটি বৈধ ওয়েবসাইট লিংক লিখুন।");
+            alertText.textContent = "দয়া করে একটি বৈধ ওয়েবসাইট লিংক লিখুন।";
+            alertBox.classList.add("show");
             return;
           }
-
-          if (!/^https?:\/\//i.test(rawUrl)) {
-            rawUrl = "https://" + rawUrl;
-          }
-
+          if (!/^https?:\/\//i.test(rawUrl)) rawUrl = "https://" + rawUrl;
           let validHref = "";
           try {
             const parsed = new URL(rawUrl);
-            if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-              throw new Error("Invalid protocol");
-            }
+            if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error();
             validHref = parsed.href;
           } catch (err) {
-            showGenAlert("সঠিক লিংক দিন (যেমন: https://example.com)।");
+            alertText.textContent = "সঠিক লিংক দিন (যেমন: https://example.com)।";
+            alertBox.classList.add("show");
             return;
           }
-
-          const encoded = encodeTargetUrl(validHref);
-          const baseUrl = window.location.href.split("?")[0].split("#")[0];
-          const uniqueLink = baseUrl + "?go=" + encoded;
-
+          const uniqueLink = window.location.href.split("?")[0].split("#")[0] + "?go=" + encodeTargetUrl(validHref);
           generatedUrlDisplay.textContent = uniqueLink;
           testLinkAnchor.href = uniqueLink;
           resultBox.classList.add("show");
@@ -1168,107 +661,58 @@
         });
 
         copyBtn.addEventListener("click", function () {
-          if (adblockDetected) return;
           const text = generatedUrlDisplay.textContent;
           if (!text) return;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(() => {
-              copyBtnText.textContent = "কপি হয়েছে";
-              setTimeout(() => (copyBtnText.textContent = "কপি"), 2000);
-            });
-          } else {
-            const temp = document.createElement("textarea");
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand("copy");
-            document.body.removeChild(temp);
+          navigator.clipboard.writeText(text).then(function () {
             copyBtnText.textContent = "কপি হয়েছে";
             setTimeout(() => (copyBtnText.textContent = "কপি"), 2000);
-          }
+          });
         });
       }
 
-      // ==========================================
-      // MODE 2: 2-STEP UNLOCKER
-      // ==========================================
       function initUnlocker(destinationUrl) {
-        const view = document.getElementById("unlockerView");
-        view.classList.remove("hidden");
-
+        document.getElementById("unlockerView").classList.remove("hidden");
         const stepNode1 = document.getElementById("stepNode1");
         const stepNode2 = document.getElementById("stepNode2");
         const stepLineFill = document.getElementById("stepLineFill");
-
         const timerProgress = document.getElementById("timerProgress");
         const timerNumber = document.getElementById("timerNumber");
         const timerLabel = document.getElementById("timerLabel");
         const CIRCUMFERENCE = 2 * Math.PI * 46;
-
         const alertBox = document.getElementById("unlockerAlert");
-        const alertIcon = document.getElementById("unlockerAlertIcon");
         const alertText = document.getElementById("unlockerAlertText");
-
         const stepCountMeta = document.getElementById("stepCountMeta");
         const statusPill = document.getElementById("statusPill");
-        const pillLockIcon = document.getElementById("pillLockIcon");
         const pillTitle = document.getElementById("pillTitle");
         const pillBadge = document.getElementById("pillBadge");
-
         const stepActionBtn = document.getElementById("stepActionBtn");
-        const stepBtnIcon = document.getElementById("stepBtnIcon");
         const stepBtnText = document.getElementById("stepBtnText");
 
-        let currentStep = 1; // 1, 2, or 3 (unlocked)
-        let isWaiting = false;
-        let waitStartTime = 0;
-        let leftCurrentTab = false;
-        let timerInterval = null;
+        let currentStep = 1, isWaiting = false, waitStartTime = 0, leftCurrentTab = false, timerInterval = null;
 
-        const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-
-        function setAlert(type, message) {
+        function setAlert(type, msg) {
           alertBox.className = "alert-box show " + type;
-          alertText.textContent = message;
-
-          if (type === "warning") {
-            alertIcon.innerHTML = '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>';
-          } else if (type === "success") {
-            alertIcon.innerHTML = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
-          } else {
-            alertIcon.innerHTML = '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>';
-          }
+          alertText.textContent = msg;
         }
 
-        function updateTimerVisual(remainingSeconds, progressRatio) {
-          timerNumber.textContent = remainingSeconds;
+        function updateTimerVisual(sec, ratio) {
+          timerNumber.textContent = sec;
           timerProgress.style.strokeDasharray = CIRCUMFERENCE;
-          timerProgress.style.strokeDashoffset = CIRCUMFERENCE * (1 - progressRatio);
+          timerProgress.style.strokeDashoffset = CIRCUMFERENCE * (1 - ratio);
         }
 
-        function resetTimerToFive() {
+        function failStepEarly() {
           clearInterval(timerInterval);
-          timerInterval = null;
           isWaiting = false;
           leftCurrentTab = false;
           timerLabel.textContent = "সেকেন্ড";
           updateTimerVisual(5, 1);
           stepActionBtn.disabled = false;
-        }
-
-        function failStepEarly() {
-          resetTimerToFive();
           setAlert("warning", "দয়া করে স্টেপ আনলক করতে বাটনে ক্লিক করে ৫ সেকেন্ড অপেক্ষা করুন।");
-          if (currentStep === 1) {
-            stepBtnText.textContent = "ধাপ ১ সম্পন্ন করুন (Step 1)";
-          } else if (currentStep === 2) {
-            stepBtnText.textContent = "ধাপ ২ সম্পন্ন করুন (Step 2)";
-          }
         }
 
         function completeCurrentStep() {
           clearInterval(timerInterval);
-          timerInterval = null;
           isWaiting = false;
           leftCurrentTab = false;
           stepActionBtn.disabled = false;
@@ -1277,15 +721,12 @@
             currentStep = 2;
             stepNode1.classList.remove("active");
             stepNode1.classList.add("done");
-            stepNode1.innerHTML = checkSvg;
             stepLineFill.style.width = "100%";
             stepNode2.classList.add("active");
-
             stepCountMeta.textContent = "2 STEPS • 1 UNLOCK";
             pillTitle.textContent = "মূল লিংক (ধাপ ২ বাকি)";
             pillBadge.textContent = "STEP 1 DONE";
             stepBtnText.textContent = "ধাপ ২ সম্পন্ন করুন (Step 2)";
-
             updateTimerVisual(5, 1);
             timerLabel.textContent = "সেকেন্ড";
             setAlert("success", "ধাপ ১ সম্পন্ন হয়েছে! এখন ২য় ধাপ সম্পন্ন করুন।");
@@ -1293,29 +734,21 @@
             currentStep = 3;
             stepNode2.classList.remove("active");
             stepNode2.classList.add("done");
-            stepNode2.innerHTML = checkSvg;
-
             stepCountMeta.textContent = "2 STEPS • 2 UNLOCK";
             statusPill.classList.add("unlocked");
-            pillLockIcon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>';
             pillTitle.textContent = "লিংক আনলক হয়েছে";
             pillBadge.textContent = "UNLOCKED";
-
-            timerNumber.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+            timerNumber.textContent = "✓";
             timerLabel.textContent = "সম্পন্ন";
             timerProgress.style.strokeDashoffset = 0;
-
             stepActionBtn.classList.add("btn-success");
-            stepBtnIcon.innerHTML = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>';
             stepBtnText.textContent = "পরের ধাপে যান";
-
-            setAlert("success", "সকল ধাপ সফলভাবে সম্পন্ন হয়েছে! নিচের 'পরের ধাপে যান' বাটনে ক্লিক করুন।");
+            setAlert("success", "সকল ধাপ সম্পন্ন হয়েছে! নিচের 'পরের ধাপে যান' বাটনে ক্লিক করুন।");
           }
         }
 
         function startStepVerification(urlToOpen) {
           window.open(urlToOpen, "_blank");
-
           isWaiting = true;
           waitStartTime = Date.now();
           leftCurrentTab = false;
@@ -1327,69 +760,36 @@
           timerInterval = setInterval(function () {
             if (!isWaiting) return;
             const elapsed = Date.now() - waitStartTime;
-            const remainingMs = Math.max(0, REQUIRED_WAIT_MS - elapsed);
-            const remainingSec = Math.ceil(remainingMs / 1000);
-            const ratio = remainingMs / REQUIRED_WAIT_MS;
-
-            updateTimerVisual(remainingSec, ratio);
-
-            if (elapsed >= REQUIRED_WAIT_MS && !document.hidden) {
-              completeCurrentStep();
-            }
+            const rem = Math.max(0, REQUIRED_WAIT_MS - elapsed);
+            updateTimerVisual(Math.ceil(rem / 1000), rem / REQUIRED_WAIT_MS);
+            if (elapsed >= REQUIRED_WAIT_MS && !document.hidden) completeCurrentStep();
           }, 100);
         }
 
         document.addEventListener("visibilitychange", function () {
           if (!isWaiting) return;
-
-          if (document.hidden) {
-            leftCurrentTab = true;
-          } else {
-            const elapsed = Date.now() - waitStartTime;
-            if (elapsed < REQUIRED_WAIT_MS) {
-              failStepEarly();
-            } else {
-              completeCurrentStep();
-            }
-          }
+          if (document.hidden) leftCurrentTab = true;
+          else if (Date.now() - waitStartTime < REQUIRED_WAIT_MS) failStepEarly();
+          else completeCurrentStep();
         });
 
-        window.addEventListener("blur", function () {
-          if (!isWaiting) return;
-          leftCurrentTab = true;
-        });
-
+        window.addEventListener("blur", function () { if (isWaiting) leftCurrentTab = true; });
         window.addEventListener("focus", function () {
-          if (!isWaiting) {
-            runAdblockCheck(false);
-            return;
-          }
+          if (!isWaiting) return;
           const elapsed = Date.now() - waitStartTime;
           if (leftCurrentTab && elapsed > 250) {
-            if (elapsed < REQUIRED_WAIT_MS) {
-              failStepEarly();
-            } else {
-              completeCurrentStep();
-            }
+            if (elapsed < REQUIRED_WAIT_MS) failStepEarly();
+            else completeCurrentStep();
           }
         });
 
         stepActionBtn.addEventListener("click", function () {
-          if (adblockDetected) {
-            lockSiteForAdblock();
-            return;
-          }
           if (isWaiting) return;
-
-          if (currentStep === 1) {
-            startStepVerification(STEP_1_URL);
-          } else if (currentStep === 2) {
-            startStepVerification(STEP_2_URL);
-          } else if (currentStep === 3) {
+          if (currentStep === 1) startStepVerification(STEP_1_URL);
+          else if (currentStep === 2) startStepVerification(STEP_2_URL);
+          else if (currentStep === 3) {
             window.open(destinationUrl, "_blank");
-            setTimeout(function () {
-              window.location.replace(FINAL_OLD_TAB_URL);
-            }, 150);
+            setTimeout(() => window.location.replace(FINAL_OLD_TAB_URL), 150);
           }
         });
       }
