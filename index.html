@@ -897,7 +897,7 @@
             <line x1="2" y1="12" x2="22" y2="12" />
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
           </svg>
-          <span>ডিভাইস সেটিংসে <strong>Private DNS</strong> (যেমন: AdGuard DNS, NextDNS) চালু থাকলে সেটি <strong>Off</strong> বা <strong>Automatic</strong> করুন।</span>
+          <span>ডিভাইস সেটিংসে <strong>Private DNS</strong> (যেমন: AdGuard DNS, NextDNS) চালু থাকলে সেটি <strong>Off</strong> বা <strong>Automatic</strong> করুন। (বন্ধ করার পর ৫-১০ সেকেন্ড অপেক্ষা করে যাচাই করুন)</span>
         </div>
       </div>
 
@@ -960,7 +960,7 @@
           const controller = new AbortController();
           const timeoutId = setTimeout(function () {
             controller.abort();
-            resolve(false); // Don't falsely accuse on slow connection timeout
+            resolve(false); // Never falsely flag on slow network timeout
           }, 4500);
 
           const sep = url.indexOf("?") === -1 ? "?" : "&";
@@ -989,18 +989,15 @@
         const domBlocked = await checkDomBait();
         if (domBlocked) return true;
 
-        // If offline, skip network probe
         if (navigator.onLine === false) return false;
 
-        // Probe well-known ad servers blocked by browser adblockers & DNS adblockers (AdGuard DNS, NextDNS, etc.)
+        // Require BOTH major ad servers to be blocked to prevent false positives
         const probes = await Promise.all([
           probeAdEndpoint("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"),
-          probeAdEndpoint("https://securepubads.g.doubleclick.net/tag/js/gpt.js"),
-          probeAdEndpoint("https://adservice.google.com/adsid/integrator.js")
+          probeAdEndpoint("https://securepubads.g.doubleclick.net/tag/js/gpt.js")
         ]);
 
-        // If any ad probe is blocked, AdBlocker or DNS Adblocker is active
-        return probes.some(Boolean);
+        return probes.every(Boolean);
       }
 
       const adblockModal = document.getElementById("adblockModal");
@@ -1030,7 +1027,7 @@
           if (isManualRetry) {
             adblockRetryNote.classList.add("show");
             adblockDialog.classList.remove("shake");
-            void adblockDialog.offsetWidth; // Reflow to retrigger shake
+            void adblockDialog.offsetWidth;
             adblockDialog.classList.add("shake");
           }
           return true;
